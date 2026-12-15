@@ -642,6 +642,44 @@ footer li{list-style:none;padding:3px 0}footer ul{padding:0}footer a:hover{color
     max-width: 100%;
   }
 }
+
+/* FULL SCREEN HERO IMAGE */
+
+#home.hero-full {
+  width: 100%;
+  height: calc(100vh - var(--nav));
+  min-height: 550px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  display: block;
+}
+
+.hero-full img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* MOBILE HERO */
+@media (max-width: 640px) {
+  #home.hero-full {
+    width: 100%;
+    height: calc(100svh - var(--nav));
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero-full img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 32% center;
+  }
+}
 </style>
 </head>
 <body>
@@ -660,17 +698,14 @@ footer li{list-style:none;padding:3px 0}footer ul{padding:0}footer a:hover{color
 
 <main>
 <!-- ===== 2. HERO ===== -->
-<section id="home"><div class="wrap hero">
-  <div>
-    <div class="tag">WARANGAL • ARABIAN DINING</div>
-    <h1>An Arabian Feast,<br>Worth <span class="gold">Gathering</span> For.</h1>
-    <p>Experience the rich flavours of authentic Mandi, aromatic biryani and signature delicacies at Nawaab's Mandi.</p>
-    <div class="cta"><a class="btn" href="#menu">Explore Our Menu</a><a class="btn ghost" href="#visit">Find Our Restaurant</a></div>
-    <div class="strip"><span>Arabian Cuisine</span><span>Freshly Prepared</span><span>Family Dining</span></div>
-  </div>
-  <!-- hero-main.jpg is not supplied yet; falls back to hero-interior.jpg (the restaurant's own mural) -->
-  <div class="arch"><img src="images/hero/nawabs-image1.webp" alt="Nawaabs Mandi" onerror="this.onerror=null;this.src='images/hero/hero-interior.jpg'"></div>
-</div></section>
+<!-- ===== 2. HERO ===== -->
+<section id="home" class="hero-full">
+  <img
+    src="images/hero/hero-interior.png"
+    alt="Nawaabs Mandi Arabian Dining"
+    onerror="this.onerror=null;this.src='images/hero/hero-interior.jpg'"
+  >
+</section>
 
 <!-- ===== 3. ABOUT ===== -->
 <section id="about"><div class="wrap split">
@@ -731,7 +766,7 @@ footer li{list-style:none;padding:3px 0}footer ul{padding:0}footer a:hover{color
     <div class="a3 photo"><img src="images/ambiance/seating.jpg" alt="Private arched seating booths" loading="lazy"></div>
     <!-- restaurant-exterior.jpg not supplied yet -->
     <div class="a4 photo"><img src="images/ambiance/restaurant-exterior.jpg" alt="Nawaabs Mandi exterior" loading="lazy" onerror="this.parentNode.className='a4 ph';this.parentNode.textContent='Exterior photo: images/ambiance/restaurant-exterior.jpg'"></div>
-    <div class="a5 photo"><img src="images/hero/hero-interior.jpg" alt="Hand-painted Nawaabs mural" loading="lazy" style="object-position:center 35%"></div>
+    <div class="a5 photo"><img src="images/hero/hero-interior.png" alt="Hand-painted Nawaabs mural" loading="lazy" style="object-position:center 35%"></div>
   </div>
 </div></section>
 
