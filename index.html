@@ -680,6 +680,65 @@ footer li{list-style:none;padding:3px 0}footer ul{padding:0}footer a:hover{color
     object-position: 32% center;
   }
 }
+
+/* Additional ambiance images */
+.a6 {
+  grid-column: 1 / 5;
+  grid-row: 7 / 9;
+}
+
+.a7 {
+  grid-column: 5 / 9;
+  grid-row: 7 / 9;
+}
+
+.a8 {
+  grid-column: 9 / 13;
+  grid-row: 7 / 9;
+}
+
+/* Image styling */
+.amb .photo {
+  overflow: hidden;
+  border-radius: 4px;
+  min-width: 0;
+}
+
+.amb .photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: auto;
+  transition: transform 0.5s ease;
+}
+
+.amb .photo:hover img {
+  transform: scale(1.05);
+}
+
+/* Mobile layout */
+@media (max-width: 640px) {
+  .a6 {
+    grid-column: 1 / 7;
+    grid-row: 7 / 9;
+  }
+
+  .a7 {
+    grid-column: 7 / 13;
+    grid-row: 7 / 9;
+  }
+
+  .a8 {
+    grid-column: 1 / 13;
+    grid-row: 9 / 11;
+  }
+
+  .amb {
+    grid-auto-rows: 90px;
+    gap: 10px;
+  }
+}
 </style>
 </head>
 <body>
@@ -767,14 +826,19 @@ footer li{list-style:none;padding:3px 0}footer ul{padding:0}footer a:hover{color
     <!-- restaurant-exterior.jpg not supplied yet -->
     <div class="a4 photo"><img src="images/ambiance/restaurant-exterior.jpg" alt="Nawaabs Mandi exterior" loading="lazy" onerror="this.parentNode.className='a4 ph';this.parentNode.textContent='Exterior photo: images/ambiance/restaurant-exterior.jpg'"></div>
     <div class="a5 photo"><img src="images/hero/hero-interior.png" alt="Hand-painted Nawaabs mural" loading="lazy" style="object-position:center 35%"></div>
+    <div class="a6 photo">
+  <img src="images/ambiance/interior-01.jpg" alt="Nawaabs Restaurant">
+</div>
+<div class="a7 photo">
+  <img src="images/ambiance/interior-02.jpg" alt="Nawaabs Food">
+</div>
+<div class="a8 photo">
+  <img src="images/ambiance/interior-03.webp" alt="Nawaabs Dining">
+</div>
+  
   </div>
 </div></section>
 
-<!-- ===== 7. GALLERY ===== -->
-<section id="gallery"><div class="wrap">
-  <h2>A Feast for the Eyes</h2>
-  <div id="gal"></div><p id="galnote" style="display:none;margin-top:20px;color:#6b5547">Add your photographs to images/gallery/ and list their filenames in the GALLERY array.</p>
-</div></section>
 
 <!-- ===== 8. CUSTOMER EXPERIENCE ===== -->
 <!-- GOOGLE REVIEWS -->
@@ -1283,9 +1347,23 @@ burger.onclick=()=>{const o=links.classList.toggle("open");burger.setAttribute("
 links.onclick=e=>{if(e.target.closest("a")){links.classList.remove("open");burger.setAttribute("aria-expanded",false)}};
 addEventListener("scroll",()=>{nav.classList.toggle("solid",scrollY>40);top_.classList.toggle("show",scrollY>700)},{passive:true});
 top_.onclick=()=>scrollTo({top:0,behavior:"smooth"});
-const secs=[...links.querySelectorAll("a")].map(a=>[a,$(a.getAttribute("href"))]);
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)secs.forEach(([a,s])=>a.classList.toggle("on",s===e.target))}),{rootMargin:"-45% 0px -50% 0px"});
-secs.forEach(([,s])=>spy.observe(s));
+const secs = [...links.querySelectorAll("a")]
+  .map(a => [a, $(a.getAttribute("href"))])
+  .filter(([, section]) => section !== null);
+
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      secs.forEach(([a, section]) => {
+        a.classList.toggle("on", section === entry.target);
+      });
+    }
+  });
+}, {
+  rootMargin: "-45% 0px -50% 0px"
+});
+
+secs.forEach(([, section]) => spy.observe(section));
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".rv").forEach(el=>rv.observe(el));
 addEventListener("load",()=>setTimeout(()=>$("#load").classList.add("gone"),250));
