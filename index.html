@@ -2,13 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Nawaab's Mandi | Arabian Dining in Warangal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Nawaab's Mandi | Arabian Dining in Warangal</title>
 
 <link rel="icon" type="image/png" href="images/logo.png">
 
-<meta name="description" content="Authentic Mandi, Hyderabadi biryani and Arabian cuisine at Nawaab's Mandi, Subedari, Hanamkonda, Warangal.">
-<meta name="description" content="Authentic Mandi, Hyderabadi biryani and Arabian cuisine at Nawaab's Mandi, Subedari, Hanamkonda, Warangal.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="description" content="Discover Warangal Nawaabs in Warangal. Explore our restaurant, food menu, ambience, location and contact details. Visit our website to know more.">
+
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="Warangal Nawaabs | Restaurant in Warangal">
+
+<meta property="og:description" content="Explore Warangal Nawaabs, our food menu and restaurant experience in Warangal.">
+
+<meta property="og:url" content="https://www.warangalnawaabs.in/">
+
+<meta property="og:type" content="website"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* ===== TOKENS (sampled from the logo: cream ground, deep brown wordmark, thin gold) ===== */
@@ -742,6 +752,257 @@ footer li{list-style:none;padding:3px 0}footer ul{padding:0}footer a:hover{color
     gap: 10px;
   }
 }
+
+
+/* ===== NEW SPLIT HERO DESIGN ===== */
+
+#home.hero-section {
+  min-height: 100vh;
+  padding: calc(var(--nav) + 55px) 0 55px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 55px;
+  align-items: center;
+}
+
+/* LEFT CONTENT */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-tag {
+  color: var(--gold);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+}
+
+.hero-content h1 {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 6vw, 5.8rem);
+  line-height: .98;
+  font-weight: 600;
+  margin: 22px 0 25px;
+  color: var(--brown);
+}
+
+.hero-content h1 span {
+  display: block;
+  color: var(--gold);
+  font-style: italic;
+}
+
+.hero-content > p {
+  max-width: 560px;
+  font-size: 1.12rem;
+  line-height: 1.9;
+  color: var(--coffee);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 30px 0 38px;
+}
+
+.hero-actions .btn {
+  padding: 14px 25px;
+}
+
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  border-top: 1px solid var(--sand);
+  padding-top: 18px;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: var(--coffee);
+}
+
+/* RIGHT IMAGES */
+
+.hero-visual {
+  position: relative;
+  width: 100%;
+  min-height: 590px;
+}
+
+.hero-main-image {
+  position: absolute;
+  top: 25px;
+  right: 0;
+  width: 88%;
+  height: 540px;
+  overflow: hidden;
+  border-radius: 5px;
+  outline: 1px solid var(--gold);
+  outline-offset: 5px;
+}
+
+.hero-main-image img,
+.hero-food-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-main-image img {
+  object-position: center;
+}
+
+.hero-food-image {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 39%;
+  height: 350px;
+  overflow: hidden;
+  border: 6px solid var(--cream);
+  border-radius: 5px;
+  z-index: 2;
+}
+
+.hero-food-image img {
+  object-position: center;
+}
+
+.hero-image-badge {
+  position: absolute;
+  top: 45px;
+  right: 18px;
+  z-index: 3;
+  background: var(--ivory);
+  color: var(--ink);
+  padding: 12px 20px;
+  border-radius: 40px;
+  font-size: .9rem;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0,0,0,.12);
+}
+
+/* TABLET */
+
+@media(max-width: 1000px) {
+  #home.hero-section {
+    padding-top: 125px;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .hero-visual {
+    min-height: 480px;
+  }
+
+  .hero-main-image {
+    height: 440px;
+  }
+
+  .hero-food-image {
+    height: 270px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(3rem, 6vw, 4.5rem);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width: 640px) {
+  #home.hero-section {
+    min-height: auto;
+    padding: 120px 0 55px;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero-tag {
+    font-size: .7rem;
+    letter-spacing: .13em;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(3.2rem, 13vw, 4.5rem);
+    margin: 18px 0;
+  }
+
+  .hero-content > p {
+    font-size: 1rem;
+  }
+
+  .hero-actions {
+    gap: 10px;
+    margin: 24px 0;
+  }
+
+  .hero-actions .btn {
+    padding: 12px 17px;
+    font-size: .9rem;
+  }
+
+  .hero-highlights {
+    gap: 14px;
+    font-size: 1.05rem;
+  }
+
+  .hero-visual {
+    min-height: 420px;
+  }
+
+  .hero-main-image {
+    top: 10px;
+    width: 88%;
+    height: 380px;
+  }
+
+  .hero-food-image {
+    width: 42%;
+    height: 235px;
+    bottom: 0;
+  }
+
+  .hero-image-badge {
+    top: 25px;
+    right: 10px;
+    padding: 9px 13px;
+    font-size: .72rem;
+  }
+}
+.designer-credit {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #c9b79f;
+}
+
+.designer-credit a {
+  color: var(--gold-l);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+.designer-credit a:hover {
+  color: var(--cream);
+}
 </style>
 </head>
 <body>
@@ -760,18 +1021,72 @@ footer li{list-style:none;padding:3px 0}footer ul{padding:0}footer a:hover{color
 
 <main>
 <!-- ===== 2. HERO ===== -->
-<!-- ===== 2. HERO ===== -->
-<section id="home" class="hero-full">
-  <img
-    src="images/hero/hero-interior.png"
-    alt="Nawaabs Mandi Arabian Dining"
-    onerror="this.onerror=null;this.src='images/hero/hero-interior.jpg'"
-  >
+
+<section id="home" class="hero-section">
+  <div class="wrap hero-layout">
+
+    <!-- LEFT CONTENT -->
+    <div class="hero-content">
+      <span class="hero-tag">
+        AUTHENTIC ARABIAN DINING · WARANGAL
+      </span>
+
+      <h1>
+        Arabian roots,
+        <span>flavours for every feast.</span>
+      </h1>
+
+      <p>
+        Experience authentic Mandi, delicious Hyderabadi
+        biryani and rich Arabian flavours. Freshly prepared
+        for families, friends and every special occasion.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn" href="#booking">
+          Book a Table
+        </a>
+
+        <a class="btn ghost" href="tel:+917702055443">
+          Call +91 77020 55443
+        </a>
+      </div>
+
+      <div class="hero-highlights">
+        <span>Authentic Mandi</span>
+        <span>Family Dining</span>
+        <span>Private Cabins</span>
+      </div>
+    </div>
+
+    <!-- RIGHT IMAGE COMPOSITION -->
+    <div class="hero-visual">
+
+      <div class="hero-main-image">
+        <img
+          src="images/hero/hero-interior.png"
+          alt="Nawaab's Mandi restaurant interior">
+      </div>
+
+      <div class="hero-food-image">
+        <img
+          src="images/food/mutton-zurbian-mandi.png"
+          alt="Nawaab's special Mutton Zurbian Mandi">
+      </div>
+
+      <div class="hero-image-badge">
+        ✦ Authentic Arabian Taste
+      </div>
+
+    </div>
+
+  </div>
 </section>
+
 
 <!-- ===== 3. ABOUT ===== -->
 <section id="about"><div class="wrap split">
-  <div class="about-img rv"><div class="photo"><img src="images/ambiance/interior-01.jpg" alt="Dining hall at Nawaabs Mandi" loading="lazy"></div></div>
+  <div class="about-img rv"><div class="photo"><img src="images/hero/hero-2.webp" alt="Dining hall at Nawaabs Mandi" loading="lazy"></div></div>
   <div class="rv"><h2>A Taste of Arabian Tradition</h2><div class="rule"></div>
   <p>At Nawaab's Mandi, every meal is an invitation to experience rich flavours, aromatic spices and the warmth of great hospitality. From traditional Mandi to delicious biryanis and signature delicacies, we bring together food worth sharing.</p></div>
 </div></section>
@@ -791,7 +1106,7 @@ footer li{list-style:none;padding:3px 0}footer ul{padding:0}footer a:hover{color
           richly flavoured mutton served over aromatic Arabian rice.
           A royal mandi experience, specially crafted at Nawaab's.
         </p>
-        <h3>₹799 <small>Half</small> &nbsp; ₹1,189 <small>Full</small></h3>
+        <!-- <h3>₹799 <small>Half</small> &nbsp; ₹1,189 <small>Full</small></h3> -->
         <a class="btn" href="tel:+917702055443">Call to Order</a>
       </div>
 
@@ -1149,8 +1464,18 @@ footer li{list-style:none;padding:3px 0}footer ul{padding:0}footer a:hover{color
   <div><img src="images/logo.png" alt="Nawaabs Mandi"><p>Mandi, Hyderabadi biryani and Arabian flavours, served in Hanamkonda, Warangal.</p></div>
   <div><h3>Explore</h3><ul><li><a href="#about">About</a></li><li><a href="#menu">Our Menu</a></li><li><a href="#specialities">Specialities</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#booking">Book a Cabin</a></li><li><a href="#visit">Visit Us</a></li></ul></div>
   <div><h3>Visit</h3><ul><li>3-30, Subedari, Hanamkonda, Telangana 506001</li><li><a href="tel:+917702055443">+91 77020 55443</a></li><li><a href="https://wa.me/917702055443">WhatsApp us</a></li><li>Open from 11:30 AM onwards</li>
-  <li><a href="#">Instagram</a> · <a href="#">Facebook</a> · <a href="#">YouTube</a></li></ul></div>
-</div><div class="copy">© 2026 Nawaab's Mandi. All Rights Reserved.</div></div></footer>
+  <li>
+  <a href="https://www.instagram.com/warangal_nawaabs?fqnt=NXQxcXQ3M2Rod3Jt&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+</li></ul></div>
+</div><div class="copy">
+  © 2026 Nawaab's Mandi. All Rights Reserved.
+  <div class="designer-credit">
+    Designed by
+    <a href="https://yxndev.in/" target="_blank" rel="noopener noreferrer">
+      YXNDEV
+    </a>
+  </div>
+</div></div></footer>
 
 
 <!-- FLOATING WHATSAPP -->
